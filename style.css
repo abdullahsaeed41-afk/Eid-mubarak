@@ -1,0 +1,251 @@
+:root {
+    --primary: #0F9D58;
+    --secondary: #D4AF37;
+    --bg-dark: #0A1F44;
+    --text-white: #FFFFFF;
+    --accent: #A8E6CF;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(15, 157, 88, 0.15) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* Decorations */
+.decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.moon-asset {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 120px;
+    filter: drop-shadow(0 0 15px var(--secondary));
+    animation: float 6s ease-in-out infinite;
+}
+
+.mosque-asset {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1200px;
+    opacity: 0.3;
+    filter: brightness(0.5);
+}
+
+.lantern-asset {
+    position: absolute;
+    width: 80px;
+    filter: drop-shadow(0 0 10px var(--secondary));
+    animation: swing 4s ease-in-out infinite;
+}
+
+.l1 { top: 20px; left: 10%; }
+.l2 { top: 100px; right: 20%; animation-delay: 1s; }
+
+/* Hero Section */
+.hero {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+}
+
+h1 {
+    font-family: 'Amiri', serif;
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--secondary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+}
+
+.subtext {
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+.cta-button {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(15, 157, 88, 0.4);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    background-color: transparent;
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(15, 157, 88, 0.6);
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 31, 68, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: translateY(30px);
+    transition: transform 0.5s ease;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.card-lantern {
+    width: 60px;
+    margin-bottom: 1rem;
+}
+
+.modal h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+}
+
+.main-message {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.signature {
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.signature span {
+    color: var(--secondary);
+    font-weight: bold;
+    font-size: 1.3rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.card-footer {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.close-btn, .share-btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.close-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+.share-btn {
+    background: #25D366;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(5deg); }
+    50% { transform: rotate(-5deg); }
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.hero h1 { animation-delay: 0.2s; }
+.hero .subtext { animation-delay: 0.4s; }
+.hero .cta-button { animation-delay: 0.6s; }
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    .subtext { font-size: 1.1rem; }
+    .moon-asset { width: 80px; top: 30px; right: 30px; }
+    .lantern-asset { width: 50px; }
+}

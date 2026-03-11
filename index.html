@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak - Special Greeting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="decorations">
+        <img src="moon.png" alt="Moon" class="moon-asset">
+        <div class="lanterns">
+            <img src="lantern.png" alt="Lantern" class="lantern-asset l1">
+            <img src="lantern.png" alt="Lantern" class="lantern-asset l2">
+        </div>
+        <img src="mosque.png" alt="Mosque" class="mosque-asset">
+    </div>
+
+    <main class="hero">
+        <div class="content">
+            <h1 class="fade-in">Eid Mubarak 🌙</h1>
+            <p class="fade-in subtext">May Allah fill your life with happiness, peace, and prosperity.</p>
+            <button id="open-wish" class="cta-button fade-in">Open My Eid Wish</button>
+        </div>
+    </main>
+
+    <div id="wish-modal" class="modal">
+        <div class="modal-content">
+            <div class="card-header">
+                <img src="lantern.png" alt="Lantern" class="card-lantern">
+                <h2>Eid Greetings</h2>
+            </div>
+            <div class="card-body">
+                <p class="main-message">Wishing you and your family a joyful and blessed Eid.</p>
+                <p class="signature">Best wishes from <span>Abdullah</span></p>
+            </div>
+            <div class="card-footer">
+                <button id="close-modal" class="close-btn">Close</button>
+                <a id="whatsapp-share" href="#" class="share-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.031 6.172c-2.32 0-4.591.999-6.146 2.735a8.17 8.17 0 0 0-1.611 2.927c-.307 1.04-.313 2.137-.03 3.178l-1.243 4.545 4.65-1.219c.813.435 1.713.673 2.631.696h.005c4.512 0 8.182-3.67 8.182-8.182h0c0-4.512-3.67-8.182-8.182-8.182zM10.53 14.53l-.11.11a.501.501 0 0 1-.72 0l-1.06-1.06a.501.501 0 0 1 0-.72l.11-.11c.2-.2.52-.2.72 0l.23.23c.2.2.2.52 0 .72l-.11.11c.2.2.52.2.72 0l.23-.23c.2-.2.2-.52 0-.72l.11-.11a.501.501 0 0 1 .72 0l1.06 1.06c.2.2.2.52 0 .72l-.11.11z"/></svg>
+                    Share on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music (Optional) -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
